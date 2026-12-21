@@ -1,16 +1,18 @@
-## Hi there 👋
+# Hi, I'm Amjad Tameme! 👋
 
-<!--
-**GenralJo/GenralJo** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+🎓 Incoming University of Washington Bothell student
 
-Here are some ideas to get you started:
+🤖 Aspiring AI & Machine Learning Engineer
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+🌱 Currently learning Python and Machine Learning
+
+🚀 Interested in Robotics, Cloud Computing, and Software Development
+
+## 💻 Technologies
+- Python
+- Git
+- GitHub
+- Netlify
+
+## 🎯 My Goal
+Build useful AI applications and solve real-world problems through technology.
