@@ -1,5 +1,12 @@
 <div align="center">
 
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1500&color=58A6FF&center=true&vCenter=true&width=600&lines=Hi%2C+I%27m+Amjad+Tameme;Aspiring+AI+%26+ML+Engineer;Future+Robotics+Enthusiast;Learn.+Build.+Improve." alt="Animated introduction" />
+
+</div>
+
+
+<div align="center">
+
 # Hi, I'm Amjad Tameme 👋
 
 ### Aspiring AI & Machine Learning Engineer
