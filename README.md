@@ -62,20 +62,12 @@ that solve real-world problems.
 
 ---
 
-## 📊 GitHub Statistics
+
+
+## 🔥 GitHub Streak
 
 <div align="center">
 
-![Amjad's GitHub Stats](https://github-readme-stats.vercel.app/api?username=GenralJo&show_icons=true&theme=tokyonight)
-
-</div>
-
----
-
-<div align="center">
-
-### ⚡ Learn. Build. Improve.
-
-Thanks for visiting my profile! 🚀
+[![GitHub Streak](https://streak-stats.demolab.com/?user=GenralJo&theme=dark&hide_border=false&timezone=America%2FLos_Angeles)](https://github.com/GenralJo)
 
 </div>
