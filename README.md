@@ -75,6 +75,6 @@ that solve real-world problems.
 
 <div align="center">
 
-[![GitHub Streak](https://streak-stats.demolab.com/?user=GenralJo&theme=dark&hide_border=false&timezone=UTC&v=2)](https://github.com/GenralJo)
+[![GitHub Streak](https://github.com/GenralJo/GenralJo/releases/download/profile-streak/streak.svg)](https://github.com/GenralJo)
 
 </div>
