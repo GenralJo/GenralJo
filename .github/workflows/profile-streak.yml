@@ -1,0 +1,39 @@
+name: Update profile streak
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/profile-streak.yml'
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate streak card
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: user=GenralJo&theme=dark&hide_border=false&timezone=UTC&disable_animations=true
+          path: profile/streak.svg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: streak-card
+          path: profile/streak.svg
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: streak-card
+      - name: Publish card to profile-streak release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view profile-streak >/dev/null 2>&1 || gh release create profile-streak --target "$GITHUB_SHA" --title "Profile streak card" --notes "Automatically refreshed profile streak image."
+          gh release upload profile-streak streak.svg --clobber
