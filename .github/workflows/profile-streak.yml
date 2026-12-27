@@ -37,5 +37,6 @@ jobs:
         run: |
           gh api "repos/$GH_REPO/git/ref/heads/streak-image" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/refs" -f ref=refs/heads/streak-image -f sha="$GITHUB_SHA" >/dev/null
           sha=$(gh api "repos/$GH_REPO/contents/streak.svg?ref=streak-image" --jq .sha 2>/dev/null || true)
+          if [ "$sha" = "$(git hash-object streak.svg)" ]; then exit 0; fi
           encoded=$(base64 -w0 streak.svg)
           jq -n --arg content "$encoded" --arg sha "$sha" '{message:"Refresh generated streak card",content:$content,branch:"streak-image"} + (if $sha == "" then {} else {sha:$sha} end)' | gh api --method PUT "repos/$GH_REPO/contents/streak.svg" --input - >/dev/null
