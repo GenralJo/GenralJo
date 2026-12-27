@@ -30,10 +30,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: streak-card
-      - name: Publish card to profile-streak release
+      - name: Publish generated card
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release view profile-streak >/dev/null 2>&1 || gh release create profile-streak --target "$GITHUB_SHA" --title "Profile streak card" --notes "Automatically refreshed profile streak image."
-          gh release upload profile-streak streak.svg --clobber
+          gh api "repos/$GH_REPO/git/ref/heads/streak-image" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/refs" -f ref=refs/heads/streak-image -f sha="$GITHUB_SHA" >/dev/null
+          sha=$(gh api "repos/$GH_REPO/contents/streak.svg?ref=streak-image" --jq .sha 2>/dev/null || true)
+          encoded=$(base64 -w0 streak.svg)
+          jq -n --arg content "$encoded" --arg sha "$sha" '{message:"Refresh generated streak card",content:$content,branch:"streak-image"} + (if $sha == "" then {} else {sha:$sha} end)' | gh api --method PUT "repos/$GH_REPO/contents/streak.svg" --input - >/dev/null
