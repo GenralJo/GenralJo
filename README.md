@@ -53,6 +53,13 @@
 
 ---
 
+## 🧪 Machine Learning Practice
+
+- Set up Python and JupyterLab on Windows.
+- Installed NumPy, Pandas, Matplotlib, Seaborn and Scikit-learn.
+- Plotted study hours against grades as a first data visualization exercise.
+- Next: train and evaluate a linear regression model using practice data.
+
 ## 🚀 Projects
 
 🌱 Currently developing my portfolio.
