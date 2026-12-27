@@ -75,6 +75,6 @@ that solve real-world problems.
 
 <div align="center">
 
-[![GitHub Streak](https://github.com/GenralJo/GenralJo/releases/download/profile-streak/streak.svg)](https://github.com/GenralJo)
+[![GitHub Streak](https://raw.githubusercontent.com/GenralJo/GenralJo/streak-image/streak.svg)](https://github.com/GenralJo)
 
 </div>
