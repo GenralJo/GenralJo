@@ -78,3 +78,11 @@ that solve real-world problems.
 [![GitHub Streak](https://streak-stats.demolab.com/?user=GenralJo&theme=dark&hide_border=false&timezone=UTC)](https://github.com/GenralJo)
 
 </div>
+
+<h2><img src="./assets/leetcode-mark.svg" width="22" alt="" /> LeetCode Streak</h2>
+
+<div align="center">
+
+[![LeetCode Streak](./assets/leetcode-streak.svg)](https://leetcode.com/u/genraljo/)
+
+</div>

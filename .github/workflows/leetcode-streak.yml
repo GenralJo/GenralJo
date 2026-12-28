@@ -1,0 +1,42 @@
+name: Update LeetCode streak
+
+on:
+  schedule:
+    - cron: '13 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_leetcode_streak.py'
+      - 'tests/test_leetcode_streak.py'
+      - '.github/workflows/leetcode-streak.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leetcode-streak
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Test card generation
+        run: python3 -m unittest discover -s tests
+      - name: Fetch public statistics and generate card
+        run: python3 scripts/update_leetcode_streak.py
+      - name: Commit changed card only
+        run: |
+          git add assets/leetcode-streak.svg
+          if git diff --cached --quiet; then
+            echo "Card unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh LeetCode streak card"
+          git push origin HEAD:main
