@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="316" viewBox="0 0 495 316" role="img" aria-labelledby="title desc">
 <title id="title">LeetCode Streak</title>
-<desc id="desc">7 problems solved, 6 current streak, 6 longest calendar streak.</desc>
+<desc id="desc">8 problems solved, 7 current streak, 7 longest calendar streak.</desc>
 <rect x="0.5" y="0.5" width="494" height="315" rx="9" fill="#0d1117" stroke="#30363d"/>
 <g font-family="Segoe UI,Ubuntu,Arial,sans-serif">
 <g transform="translate(24 17)" fill="none" stroke="#f5bd36" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 1 4 13a6 6 0 0 0 0 9l7 7a6 6 0 0 0 9 0l4-4"/><path d="m16 1-5 5m3 13h12"/></g>
@@ -9,16 +9,16 @@
 <g text-anchor="middle">
 <path d="M165 65v79" stroke="#30363d"/>
 <path d="M330 65v79" stroke="#30363d"/>
-<text x="82" y="103" fill="#e6edf3" font-size="29" font-weight="700">7</text>
+<text x="82" y="103" fill="#e6edf3" font-size="29" font-weight="700">8</text>
 <text x="82" y="130" fill="#8b949e" font-size="12">Total Solved</text>
 <circle cx="247.5" cy="96" r="29" fill="#211b0b" stroke="#f5bd36" stroke-width="2.5"/>
 <path d="M247 73c2 9 10 12 10 21 0 7-5 12-10 12-7 0-12-5-12-12 0-6 4-10 8-15 0 6 2 8 4 10 2-6 1-11 0-16z" fill="#f5bd36" opacity=".35"/>
-<text x="247.5" y="104" fill="#ffd66b" font-size="20" font-weight="700">6</text>
+<text x="247.5" y="104" fill="#ffd66b" font-size="20" font-weight="700">7</text>
 <text x="247.5" y="139" fill="#f5bd36" font-size="12">Current Streak</text>
-<text x="412" y="103" fill="#e6edf3" font-size="29" font-weight="700">6</text>
+<text x="412" y="103" fill="#e6edf3" font-size="29" font-weight="700">7</text>
 <text x="412" y="130" fill="#8b949e" font-size="12">Longest Streak</text>
 <path d="M22 151h451" stroke="#30363d"/>
-<text x="82" y="174" fill="#3fb950" font-size="16" font-weight="600">3</text>
+<text x="82" y="174" fill="#3fb950" font-size="16" font-weight="600">4</text>
 <text x="82" y="190" fill="#3fb950" font-size="11">Easy</text>
 <text x="247.5" y="174" fill="#e3b341" font-size="16" font-weight="600">3</text>
 <text x="247.5" y="190" fill="#e3b341" font-size="11">Medium</text>
@@ -204,4 +204,5 @@
 <rect x="450" y="227" width="8" height="8" rx="2" fill="#795b12" stroke="#30363d" stroke-width=".5"><title>2026-12-27: 1 submissions</title></rect>
 <rect x="450" y="237" width="8" height="8" rx="2" fill="#b88716" stroke="#30363d" stroke-width=".5"><title>2026-12-28: 2 submissions</title></rect>
 <rect x="450" y="247" width="8" height="8" rx="2" fill="#795b12" stroke="#30363d" stroke-width=".5"><title>2026-12-29: 1 submissions</title></rect>
+<rect x="450" y="257" width="8" height="8" rx="2" fill="#795b12" stroke="#30363d" stroke-width=".5"><title>2026-12-30: 1 submissions</title></rect>
 </g></svg>
