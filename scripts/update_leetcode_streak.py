@@ -15,7 +15,7 @@ QUERY = """query profile($username:String!,$year:Int!){
   matchedUser(username:$username){
     username
     submitStatsGlobal { acSubmissionNum { difficulty count } }
-    userCalendar(year:$year) { activeYears streak submissionCalendar }
+    userCalendar(year:$year) { activeYears submissionCalendar }
   }
 }"""
 
@@ -63,6 +63,16 @@ def longest_streak(days):
     return best
 
 
+def current_streak(days, today):
+    # Keep yesterday's run visible until the current UTC day ends.
+    day = today if days.get(today, 0) > 0 else today - dt.timedelta(days=1)
+    run = 0
+    while days.get(day, 0) > 0:
+        run += 1
+        day -= dt.timedelta(days=1)
+    return run
+
+
 def collect(today):
     user = fetch_year(today.year)
     if user["username"].lower() != USER.lower():
@@ -73,16 +83,13 @@ def collect(today):
     if counts["All"] != sum(counts[key] for key in ("Easy", "Medium", "Hard")):
         raise ValueError("Inconsistent solved statistics")
     calendar = user["userCalendar"]
-    streak = calendar["streak"]
-    if type(streak) is not int or streak < 0:
-        raise ValueError("Invalid current streak")
     days = decode_calendar(calendar["submissionCalendar"])
     for year in sorted(set(calendar["activeYears"]) - {today.year}):
         if not 1970 <= year <= today.year:
             raise ValueError("Invalid calendar year")
         older = fetch_year(year)["userCalendar"]
         days.update(decode_calendar(older["submissionCalendar"]))
-    return counts, streak, days
+    return counts, current_streak(days, today), days
 
 
 def render(counts, current, days, today):
@@ -105,7 +112,7 @@ def render(counts, current, days, today):
         '<circle cx="247.5" cy="96" r="29" fill="#211b0b" stroke="#f5bd36" stroke-width="2.5"/>',
         '<path d="M247 73c2 9 10 12 10 21 0 7-5 12-10 12-7 0-12-5-12-12 0-6 4-10 8-15 0 6 2 8 4 10 2-6 1-11 0-16z" fill="#f5bd36" opacity=".35"/>',
         f'<text x="247.5" y="104" fill="#ffd66b" font-size="20" font-weight="700">{current}</text>',
-        '<text x="247.5" y="139" fill="#f5bd36" font-size="12">Current Streak</text>',
+        '<text x="247.5" y="139" fill="#f5bd36" font-size="12">Activity Streak</text>',
         f'<text x="412" y="103" fill="#e6edf3" font-size="29" font-weight="700">{longest}</text>',
         '<text x="412" y="130" fill="#8b949e" font-size="12">Longest Streak</text>',
         '<path d="M22 151h451" stroke="#30363d"/>'
