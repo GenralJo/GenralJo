@@ -83,6 +83,6 @@ that solve real-world problems.
 
 <div align="center">
 
-[![LeetCode Streak](./assets/leetcode-streak.svg)](https://leetcode.com/u/genraljo/)
+[![LeetCode Streak](./assets/leetcode-streak.svg?raw=true&v=2)](https://leetcode.com/u/genraljo/)
 
 </div>
