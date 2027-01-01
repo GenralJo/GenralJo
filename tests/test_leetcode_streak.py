@@ -3,7 +3,7 @@ import json
 import unittest
 import xml.etree.ElementTree as ET
 
-from scripts.update_leetcode_streak import decode_calendar, longest_streak, render
+from scripts.update_leetcode_streak import decode_calendar, longest_streak, current_streak, render
 
 
 class StreakTests(unittest.TestCase):
@@ -12,6 +12,14 @@ class StreakTests(unittest.TestCase):
                 dt.date(2026, 1, 1): 1, dt.date(2026, 1, 3): 1,
                 dt.date(2026, 1, 4): 0}
         self.assertEqual(longest_streak(days), 3)
+
+    def test_current_streak_today_yesterday_and_gap(self):
+        today = dt.date(2027, 1, 1)
+        days = {dt.date(2026, 12, 30): 1, dt.date(2026, 12, 31): 2}
+        self.assertEqual(current_streak(days, today), 2)
+        days[today] = 1
+        self.assertEqual(current_streak(days, today), 3)
+        self.assertEqual(current_streak(days, dt.date(2027, 1, 3)), 0)
 
     def test_utc_calendar(self):
         self.assertEqual(decode_calendar(json.dumps({"0": 2, "86400": 1})),
