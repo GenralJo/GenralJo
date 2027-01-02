@@ -31,12 +31,30 @@ jobs:
         run: python3 scripts/update_leetcode_streak.py
       - name: Commit changed card only
         run: |
-          git add assets/leetcode-streak.svg
+          python3 - <<'PY'
+          import hashlib
+          import re
+          from pathlib import Path
+          image = Path("assets/leetcode-streak.svg")
+          version = hashlib.sha256(image.read_bytes()).hexdigest()[:16]
+          readme = Path("README.md")
+          original = readme.read_text(encoding="utf-8")
+          updated, count = re.subn(
+              r"\./assets/leetcode-streak\.svg(?:\?[^)]*)?",
+              f"./assets/leetcode-streak.svg?raw=true&v={version}",
+              original,
+          )
+          if count != 1:
+              raise SystemExit("Expected one LeetCode card reference")
+          if updated != original:
+              readme.write_text(updated, encoding="utf-8")
+          PY
+          git add assets/leetcode-streak.svg README.md
           if git diff --cached --quiet; then
             echo "Card unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh LeetCode streak card"
+          git commit -m "Refresh LeetCode streak card and image URL"
           git push origin HEAD:main
